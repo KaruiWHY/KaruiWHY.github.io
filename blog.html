@@ -9,7 +9,7 @@
     <link rel="canonical" href="https://karuiwhy.github.io/blog.html">
     <title>Blog &mdash; WU Haoyang</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-oA1oHhCq3RKqGZo4PMBVXsfS5aXoaZySUdkGFUTkOcJCIZy9FHn5Vf3LcdXK8rXK" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
     <style>
       .katex {
         font-size: 1.1em;
@@ -70,8 +70,8 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-sQBNP6P8LBZ7lfHsAyYvWcN6iYG3PaY5E9O+V1YxDCEV4VpWw2X2gYdUv+kt1aBc" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-mll67QQCwXTlzZQzQ0jrISFRCGDpa2BkLomPvKgJo0vvVuv5QW7HQwZ0p6PkR4dT" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
     <script>
     const blogState = {
         posts: [],
@@ -110,10 +110,11 @@
         }
         try {
             const normalized = normalizeMathDelimiters(markdownText);
+            const protectedMath = protectMathExpressions(normalized);
             if (typeof window.marked.parse === 'function') {
-                return window.marked.parse(normalized);
+                return restoreMathExpressions(window.marked.parse(protectedMath.markdown), protectedMath.math);
             }
-            return window.marked(normalized);
+            return restoreMathExpressions(window.marked(protectedMath.markdown), protectedMath.math);
         } catch (e) {
             console.warn('Failed to render markdown:', e);
             return markdownText;
@@ -126,21 +127,60 @@
             .replace(/\$\\\[([\s\S]*?)\\\]\s*\$/g, '\\[$1\\]');
     }
 
-    function renderMathInArticle(element) {
-        if (!window.renderMathInElement) return;
+    function protectMathExpressions(markdownText) {
+        const math = [];
+        const tokenFor = (tex, displayMode) => {
+            const token = `@@KATEX_${math.length}@@`;
+            math.push(renderKatexToHtml(tex, displayMode));
+            return token;
+        };
+
+        const patterns = [
+            { regex: /\$\$([\s\S]*?)\$\$/g, displayMode: true },
+            { regex: /\\\[([\s\S]*?)\\\]/g, displayMode: true },
+            { regex: /\\\(([\s\S]*?)\\\)/g, displayMode: false },
+            { regex: /(^|[^\\])\$([^\n$]+?)\$/g, displayMode: false, keepPrefix: true }
+        ];
+
+        let protectedText = markdownText;
+        patterns.forEach(pattern => {
+            protectedText = protectedText.replace(pattern.regex, (...args) => {
+                const match = args[0];
+                if (pattern.keepPrefix) {
+                    const prefix = args[1];
+                    const tex = args[2];
+                    return `${prefix}${tokenFor(tex, pattern.displayMode)}`;
+                }
+                const tex = args[1];
+                return tokenFor(tex, pattern.displayMode);
+            });
+        });
+
+        return { markdown: protectedText, math };
+    }
+
+    function renderKatexToHtml(tex, displayMode) {
+        const trimmed = tex.trim();
+        if (!window.katex) {
+            return displayMode ? `\\[${trimmed}\\]` : `\\(${trimmed}\\)`;
+        }
         try {
-            window.renderMathInElement(element, {
-                delimiters: [
-                    { left: "$$", right: "$$", display: true },
-                    { left: "\\[", right: "\\]", display: true },
-                    { left: "\\(", right: "\\)", display: false },
-                    { left: "$", right: "$", display: false }
-                ],
-                throwOnError: false
+            return window.katex.renderToString(trimmed, {
+                displayMode,
+                throwOnError: false,
+                strict: 'warn',
+                trust: false
             });
         } catch (e) {
-            console.warn('Failed to render math:', e);
+            console.warn('Failed to render KaTeX:', e);
+            return displayMode ? `\\[${trimmed}\\]` : `\\(${trimmed}\\)`;
         }
+    }
+
+    function restoreMathExpressions(html, math) {
+        return math.reduce((result, renderedMath, index) => {
+            return result.replaceAll(`@@KATEX_${index}@@`, renderedMath);
+        }, html);
     }
 
     function createTags(tags, className = 'post-tag') {
@@ -252,7 +292,6 @@
         const readingTime = estimateReadingTime(markdownText);
         meta.textContent = [post.date, `${readingTime} min read`, 'Math-ready'].filter(Boolean).join(' · ');
         content.innerHTML = markdownText ? renderMarkdown(markdownText) : '<p style="color: var(--ink-500);">This post has no content yet.</p>';
-        renderMathInArticle(content);
         detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
