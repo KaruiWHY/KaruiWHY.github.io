@@ -3,45 +3,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="WU Haoyang - personal homepage and blog, including education, research interests and notes.">
-    <meta name="keywords" content="WU Haoyang, Wu Haoyang, Tsinghua University, Wuhan University, 吴昊阳">
+    <meta name="description" content="WU Haoyang - personal academic homepage for large language models, deep learning, and systems research notes.">
+    <meta name="keywords" content="WU Haoyang, Wu Haoyang, Tsinghua University, Wuhan University, 吴昊阳, LLM, deep learning">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://karuiwhy.github.io/">
     <title>WU Haoyang</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div class="ambient-orb orb-blue"></div>
+    <div class="ambient-orb orb-green"></div>
     <div class="container">
         <header>
             <div class="header-inner">
                 <div>
                     <h1><a href="index.html" class="header-link">WU Haoyang</a></h1>
+                    <p class="header-subtitle">LLM Systems · Deep Learning · Research Notes</p>
                 </div>
                 <nav class="site-nav">
                     <a href="index.html">About</a>
-                    <!-- <a href="blog.html">Blog</a> -->
-                    <!-- <a href="#projects">Archive</a> -->
+                    <a href="#research">Research</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="#contact">Contact</a>
                 </nav>
             </div>
         </header>
 
         <main>
+            <section class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow">Tsinghua SIGS · Electronic and Communication Engineering</p>
+                    <h2>Building a research notebook for intelligent systems that are fast, reliable, and readable.</h2>
+                    <p>
+                        I am WU Haoyang (吴昊阳), a master's student exploring large language models, deep learning, and the systems ideas that make them usable in practice.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="primary-action" href="blog.html">Read the notebook</a>
+                        <a class="secondary-action" href="mailto:hy-wu25@mails.tsinghua.edu.cn">Start a conversation</a>
+                    </div>
+                </div>
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="orbit orbit-three"></div>
+                    <div class="core-card">
+                        <span>Focus</span>
+                        <strong>LLM + Systems</strong>
+                        <small>from equations to experiments</small>
+                    </div>
+                </div>
+            </section>
+
             <section class="about">
                 <h2>About Me</h2>
                 <p>
-                    My name is WU Haoyang(吴昊阳).
+                    I am a first-year master's student at <a href="https://www.tsinghua.edu.cn/">Tsinghua University</a>, majoring in Electronic and Communication Engineering (ECE).
+                    Before that, I received my B.S. degree from the Electronic Information School, <a href="https://www.whu.edu.cn/">Wuhan University</a> in 2025.
                 </p>
                 <p>
-                    I am a first-year master's student at <a href="https://www.tsinghua.edu.cn/">Tsinghua University</a>, majoring in Electronic and Communication Engineering (ECE). Before that, I received my B.S. degree in the Electronic Information School, <a href="https://www.whu.edu.cn/">Wuhan University</a> in 2025. 
-                </p>
-                <p>
-                    I am interested in Large Language Model and Deep Learning, looking forward to do research in these fields.
+                    This site is designed as a living desk: short research logs, mathematical notes, system sketches, and placeholders for projects that are still becoming real.
                 </p>
             </section>
-            <section class="contact">
-                <h2>Contact</h2>
-                <p>Feel free to reach out for collaboration or discussion at <a href="mailto:hy-wu25@mails.tsinghua.edu.cn">hy-wu25@mails.tsinghua.edu.cn</a> or <span class="wechat-hover">WeChat<span class="wechat-qr"><img src="images/WeChat.jpg" alt="WeChat QR Code"></span></span>.</p>
+
+            <section id="research" class="research-lab">
+                <h2>Research Signals</h2>
+                <div class="signal-grid">
+                    <article class="signal-card">
+                        <span class="signal-dot blue"></span>
+                        <h3>Large Language Models</h3>
+                        <p>Reasoning, alignment, evaluation, and the practical constraints behind model behavior.</p>
+                    </article>
+                    <article class="signal-card">
+                        <span class="signal-dot green"></span>
+                        <h3>Efficient Inference</h3>
+                        <p>Scheduling, memory movement, and systems techniques that turn model capability into usable latency.</p>
+                    </article>
+                    <article class="signal-card">
+                        <span class="signal-dot yellow"></span>
+                        <h3>Mathematical Notes</h3>
+                        <p>Clean derivations and experiments where equations, code, and intuition stay connected.</p>
+                    </article>
+                </div>
             </section>
+
+            <section class="now-panel">
+                <h2>Now Building</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span>01</span>
+                        <p>Reading and summarizing papers on LLM inference, MoE systems, and evaluation methods.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span>02</span>
+                        <p>Turning scattered notes into blog entries with Markdown, LaTeX, and reproducible examples.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span>03</span>
+                        <p>Preparing project pages for future demos, visualizations, and experiment reports.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-notes">
+                <h2>Featured Notes</h2>
+                <div class="note-strip">
+                    <a href="blog.html#post/math-rendering-lab">LaTeX rendering lab</a>
+                    <a href="blog.html#post/first-note">Getting started with this blog</a>
+                    <a href="blog.html">All notes</a>
+                </div>
+            </section>
+
             <section class="education">
                 <h2>Education</h2>
                 <div class="education-item">
@@ -52,7 +123,7 @@
                         <div class="edu-text">
                             <h3>Tsinghua University</h3>
                             <p class="school">Shenzhen International Graduate School</p>
-                            <p class="degree">M.S degree in Electronic and Communication Engineering (ECE)</p>
+                            <p class="degree">M.S. degree in Electronic and Communication Engineering (ECE)</p>
                             <p class="date">2025 &mdash; Present</p>
                         </div>
                     </div>
@@ -72,16 +143,6 @@
                 </div>
             </section>
 
-            <!-- <section class="research">
-                <h2>Research Interests</h2>
-                <ul class="research-list">
-                    <li>Large Language Model</li>
-                    <li>Deep Learning</li>
-                </ul>
-            </section> -->
-
-
-        
             <section class="Award">
                 <h2>Awards</h2>
                 <ul class="Award-list">
@@ -101,12 +162,20 @@
                     </li>
                 </ul>
             </section>
-        
+
+            <section id="contact" class="contact">
+                <h2>Contact</h2>
+                <p>
+                    Feel free to reach out for collaboration or discussion at
+                    <a href="mailto:hy-wu25@mails.tsinghua.edu.cn">hy-wu25@mails.tsinghua.edu.cn</a>
+                    or <span class="wechat-hover">WeChat<span class="wechat-qr"><img src="images/WeChat.jpg" alt="WeChat QR Code"></span></span>.
+                </p>
+            </section>
         </main>
 
         <footer>
-            <p>&copy; 2025 WU Haoyang</p>
-            <p>Last updated: 2026-04-30</p>
+            <p>&copy; 2026 WU Haoyang</p>
+            <p>Last updated: 2026-07-30</p>
         </footer>
     </div>
     <script>

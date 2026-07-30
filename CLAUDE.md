@@ -37,15 +37,16 @@ git add -A && git commit -m "Your message" && git push
 2. Add entry to `posts/posts.json` with `mdPath: "posts/<post-id>.md"`
 
 **Styling:**
-- Single stylesheet `styles.css` with warm orange/cream color scheme
-- Typography: Playfair Display (display) + Crimson Pro (body) + JetBrains Mono (code)
-- Chinese font fallbacks: SimSun/宋体, KaiTi/楷体
-- Responsive breakpoints: 768px, 640px, 480px
+- Single stylesheet `styles.css` with a Google-inspired Material visual language
+- Typography: Roboto + Noto Sans SC + Roboto Mono from Google Fonts
+- Homepage includes hero, research signals, now-building, featured notes, education, awards, and contact sections
+- Blog uses card links plus a hash-routed single-post reading view (`blog.html#post/<id>`)
+- Responsive breakpoints: 760px and 480px
 
 **Assets:**
 - `images/` - School logos (whu.png, thu.svg, logo.png), WeChat QR code (WeChat.jpg)
 
 **Dependencies (CDN):**
-- Google Fonts (Playfair Display, Crimson Pro, JetBrains Mono)
+- Google Fonts (Roboto, Noto Sans SC, Roboto Mono)
 - marked.js - Markdown parsing
 - KaTeX 0.16.9 - LaTeX math rendering with auto-render extension

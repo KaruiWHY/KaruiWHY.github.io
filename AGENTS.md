@@ -37,7 +37,7 @@ git push
 
 ## Coding Style & Naming Conventions
 
-Use 4-space indentation in HTML and 2-space indentation in CSS and JSON, matching existing files. Prefer semantic HTML sections, descriptive class names, and relative paths such as `images/logo.png` or `posts/first-note.md`. Keep CSS variables in `:root` for colors, spacing, and fonts, and reuse the existing warm orange/cream theme instead of introducing one-off values.
+Use 4-space indentation in HTML and 2-space indentation in CSS and JSON, matching existing files. Prefer semantic HTML sections, descriptive class names, and relative paths such as `images/logo.png` or `posts/first-note.md`. Keep CSS variables in `:root` for colors, spacing, and fonts, and reuse the current Google-inspired Material theme instead of introducing one-off values.
 
 Blog post IDs and filenames should use lowercase kebab-case, for example `my-first-post` and `posts/my-first-post.md`.
 
@@ -47,6 +47,7 @@ No automated test framework is configured. Before committing, run the local serv
 
 - `index.html` renders correctly at desktop and mobile widths.
 - `blog.html` loads without console errors.
+- Hash links such as `blog.html#post/first-note` open the correct detail view.
 - Each new post listed in `posts/posts.json` has a valid `mdPath`.
 - Markdown, code blocks, and KaTeX math render as expected.
 

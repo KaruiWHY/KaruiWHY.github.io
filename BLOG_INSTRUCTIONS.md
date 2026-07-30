@@ -28,9 +28,11 @@ http://localhost:8000/blog.html
 浏览器打开 `blog.html` 时，会按以下流程加载文章：
 
 1. 先 `fetch('posts/posts.json')` 获取文章列表。
-2. 对于每篇文章，再通过 `fetch(mdPath)` 读取对应的 Markdown 文件。
-3. 使用 `marked` 将 Markdown 渲染为 HTML。
-4. 使用 `KaTeX` 渲染 Markdown 中的数学公式。
+2. 先渲染文章卡片列表；点击卡片后进入单篇详情视图。
+3. 单篇详情使用 `blog.html#post/<id>` 形式的 hash URL，例如 `blog.html#post/first-note`。
+4. 对于打开的文章，通过 `fetch(mdPath)` 读取对应的 Markdown 文件。
+5. 使用 `marked` 将 Markdown 渲染为 HTML。
+6. 使用 `KaTeX` 渲染 Markdown 中的数学公式。
 
 ## 3. posts/posts.json 格式
 
@@ -114,7 +116,9 @@ $$
 2. 在浏览器中打开 `http://localhost:8000/blog.html`。
 3. 检查：
    - 新文章是否出现在列表中。
-   - 「Read more」按钮是否能展开全文。
+   - 点击文章卡片是否能进入详情页。
+   - 直接访问 `http://localhost:8000/blog.html#post/my-first-post` 是否能打开对应文章。
+   - 「Back to posts」按钮是否能返回文章列表。
    - Markdown 渲染是否正常（标题、列表、代码块等）。
    - LaTeX 公式是否由 KaTeX 正确渲染。
 

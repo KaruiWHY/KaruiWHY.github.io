@@ -42,7 +42,11 @@
         <main>
             <section class="blog">
                 <div id="post-list-view">
-                    <p class="blog-intro">Thoughts, notes, and progress logs on research, learning, and life.</p>
+                    <div class="blog-hero">
+                        <p class="eyebrow">Research notebook</p>
+                        <h2>Notes that keep equations, experiments, and intuition in one place.</h2>
+                        <p class="blog-intro">Click a card to open a clean reading view. Markdown and LaTeX are rendered in-browser with shareable post URLs.</p>
+                    </div>
                     <div id="posts">
                         <p style="color: var(--text-muted); font-style: italic;">Loading posts&hellip;</p>
                     </div>
@@ -51,7 +55,7 @@
                 <article id="post-detail" class="post-detail" hidden>
                     <button class="back-to-posts" type="button">&larr; Back to posts</button>
                     <div class="post-detail-header">
-                        <p class="post-detail-date"></p>
+                        <p class="post-detail-meta"></p>
                         <h2 class="post-detail-title"></h2>
                         <div class="post-detail-tags"></div>
                     </div>
@@ -105,14 +109,21 @@
             return markdownText;
         }
         try {
+            const normalized = normalizeMathDelimiters(markdownText);
             if (typeof window.marked.parse === 'function') {
-                return window.marked.parse(markdownText);
+                return window.marked.parse(normalized);
             }
-            return window.marked(markdownText);
+            return window.marked(normalized);
         } catch (e) {
             console.warn('Failed to render markdown:', e);
             return markdownText;
         }
+    }
+
+    function normalizeMathDelimiters(markdownText) {
+        return markdownText
+            .replace(/\$\\\(([\s\S]*?)\\\)\s*\$/g, '\\($1\\)')
+            .replace(/\$\\\[([\s\S]*?)\\\]\s*\$/g, '\\[$1\\]');
     }
 
     function renderMathInArticle(element) {
@@ -151,6 +162,15 @@
         return source.length > 220 ? source.substring(0, 220) + '…' : source;
     }
 
+    function estimateReadingTime(text) {
+        const plainText = text
+            .replace(/```[\s\S]*?```/g, ' ')
+            .replace(/\$+[\s\S]*?\$+/g, ' ')
+            .replace(/[\\#*_>`[\](){}|+-]/g, ' ');
+        const words = plainText.trim().split(/\s+/).filter(Boolean).length;
+        return Math.max(1, Math.ceil(words / 220));
+    }
+
     function renderPostList(container, posts) {
         if (!posts.length) {
             container.innerHTML = '<p style="color: var(--ink-500); font-style: italic;">No posts yet. Check back soon.</p>';
@@ -182,6 +202,7 @@
             card.appendChild(title);
             card.appendChild(createTags(post.tags));
             card.appendChild(excerpt);
+            card.insertAdjacentHTML('beforeend', '<span class="open-post-cue">Open note &rarr;</span>');
 
             container.appendChild(card);
         });
@@ -216,12 +237,11 @@
         const listView = document.getElementById('post-list-view');
         const detail = document.getElementById('post-detail');
         const title = detail.querySelector('.post-detail-title');
-        const date = detail.querySelector('.post-detail-date');
+        const meta = detail.querySelector('.post-detail-meta');
         const tags = detail.querySelector('.post-detail-tags');
         const content = detail.querySelector('.post-detail-content');
 
         title.textContent = post.title || 'Untitled post';
-        date.textContent = post.date || '';
         tags.replaceChildren(...Array.from(createTags(post.tags, 'post-detail-tag').children));
         content.innerHTML = '<p style="color: var(--ink-500); font-style: italic;">Loading post&hellip;</p>';
 
@@ -229,6 +249,8 @@
         detail.hidden = false;
 
         const markdownText = await getMarkdownForPost(post);
+        const readingTime = estimateReadingTime(markdownText);
+        meta.textContent = [post.date, `${readingTime} min read`, 'Math-ready'].filter(Boolean).join(' · ');
         content.innerHTML = markdownText ? renderMarkdown(markdownText) : '<p style="color: var(--ink-500);">This post has no content yet.</p>';
         renderMathInArticle(content);
         detail.scrollIntoView({ behavior: 'smooth', block: 'start' });

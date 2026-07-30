@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "id": "math-rendering-lab",
+      "title": "LaTeX Rendering Lab",
+      "date": "2026-07-30",
+      "excerpt": "A placeholder note for testing inline math, block equations, aligned derivations, and code rendering in the new blog detail view.",
+      "mdPath": "posts/math-rendering-lab.md",
+      "tags": ["latex", "markdown", "notes"]
+    },
+    {
       "id": "first-note",
       "title": "Getting started with this blog",
       "date": "2025-01-01",
