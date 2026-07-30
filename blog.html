@@ -11,7 +11,6 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-oA1oHhCq3RKqGZo4PMBVXsfS5aXoaZySUdkGFUTkOcJCIZy9FHn5Vf3LcdXK8rXK" crossorigin="anonymous">
     <style>
-      /* KaTeX overrides for the new theme */
       .katex {
         font-size: 1.1em;
       }
@@ -36,17 +35,28 @@
                 <nav class="site-nav">
                     <a href="index.html">About</a>
                     <a href="blog.html">Blog</a>
-                    <a href="#archive">Archive</a>
                 </nav>
             </div>
         </header>
 
         <main>
             <section class="blog">
-                <p class="blog-intro">Thoughts, notes, and progress logs on research, learning, and life.</p>
-                <div id="posts">
-                    <p style="color: var(--text-muted); font-style: italic;">Loading posts&hellip;</p>
+                <div id="post-list-view">
+                    <p class="blog-intro">Thoughts, notes, and progress logs on research, learning, and life.</p>
+                    <div id="posts">
+                        <p style="color: var(--text-muted); font-style: italic;">Loading posts&hellip;</p>
+                    </div>
                 </div>
+
+                <article id="post-detail" class="post-detail" hidden>
+                    <button class="back-to-posts" type="button">&larr; Back to posts</button>
+                    <div class="post-detail-header">
+                        <p class="post-detail-date"></p>
+                        <h2 class="post-detail-title"></h2>
+                        <div class="post-detail-tags"></div>
+                    </div>
+                    <div class="post-detail-content"></div>
+                </article>
             </section>
         </main>
 
@@ -59,14 +69,31 @@
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-sQBNP6P8LBZ7lfHsAyYvWcN6iYG3PaY5E9O+V1YxDCEV4VpWw2X2gYdUv+kt1aBc" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-mll67QQCwXTlzZQzQ0jrISFRCGDpa2BkLomPvKgJo0vvVuv5QW7HQwZ0p6PkR4dT" crossorigin="anonymous"></script>
     <script>
-    // Fetch posts metadata and render them with Markdown + LaTeX support.
+    const blogState = {
+        posts: [],
+        markdownById: new Map()
+    };
+
+    function getPostIdFromHash() {
+        const match = window.location.hash.match(/^#post\/(.+)$/);
+        return match ? decodeURIComponent(match[1]) : '';
+    }
+
+    function clearPostHash() {
+        if (window.location.hash) {
+            history.pushState('', document.title, window.location.pathname + window.location.search);
+        }
+    }
+
     async function loadPosts() {
         const container = document.getElementById('posts');
         try {
             const res = await fetch('posts/posts.json');
             if (!res.ok) throw new Error('Network response was not ok');
             const data = await res.json();
-            renderPosts(container, data.posts || []);
+            blogState.posts = Array.isArray(data.posts) ? data.posts : [];
+            renderPostList(container, blogState.posts);
+            openPostFromHash();
         } catch (err) {
             console.warn('Failed to load posts:', err);
             container.innerHTML = '<p style="color: var(--ink-600);">Unable to load posts. If viewing locally, please use a local server (see BLOG_INSTRUCTIONS.md).</p>';
@@ -105,105 +132,139 @@
         }
     }
 
-    async function renderPosts(container, posts) {
+    function createTags(tags, className = 'post-tag') {
+        const wrapper = document.createElement('div');
+        wrapper.className = className === 'post-tag' ? 'post-tags' : 'post-detail-tags';
+        if (Array.isArray(tags)) {
+            tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = className;
+                span.textContent = tag;
+                wrapper.appendChild(span);
+            });
+        }
+        return wrapper;
+    }
+
+    function getExcerpt(post, markdownText = '') {
+        const source = post.excerpt || markdownText;
+        return source.length > 220 ? source.substring(0, 220) + '…' : source;
+    }
+
+    function renderPostList(container, posts) {
         if (!posts.length) {
             container.innerHTML = '<p style="color: var(--ink-500); font-style: italic;">No posts yet. Check back soon.</p>';
             return;
         }
+
         container.innerHTML = '';
+        container.className = 'posts-grid';
 
-        for (const post of posts) {
-            const article = document.createElement('article');
-            article.className = 'post';
-
-            const title = document.createElement('h3');
-            title.className = 'post-title';
-            title.textContent = post.title;
+        posts.forEach(post => {
+            const card = document.createElement('a');
+            card.className = 'post-card';
+            card.href = `#post/${encodeURIComponent(post.id)}`;
+            card.setAttribute('aria-label', `Open post: ${post.title || 'Untitled post'}`);
 
             const meta = document.createElement('p');
             meta.className = 'post-date';
             meta.textContent = post.date || '';
 
-            const tagsLine = document.createElement('div');
-            tagsLine.className = 'post-tags';
-            if (Array.isArray(post.tags)) {
-                post.tags.forEach(tag => {
-                    const span = document.createElement('span');
-                    span.className = 'post-tag';
-                    span.textContent = tag;
-                    tagsLine.appendChild(span);
-                });
-            }
+            const title = document.createElement('h3');
+            title.className = 'post-title';
+            title.textContent = post.title || 'Untitled post';
 
-            const content = document.createElement('div');
-            content.className = 'post-content';
+            const excerpt = document.createElement('p');
+            excerpt.className = 'post-content';
+            excerpt.textContent = getExcerpt(post);
 
-            const readMore = document.createElement('button');
-            readMore.className = 'read-more';
-            readMore.type = 'button';
-            readMore.textContent = 'Read more';
+            card.appendChild(meta);
+            card.appendChild(title);
+            card.appendChild(createTags(post.tags));
+            card.appendChild(excerpt);
 
-            const full = document.createElement('div');
-            full.className = 'post-full';
-            full.style.display = 'none';
-
-            // Append static structure first
-            article.appendChild(title);
-            article.appendChild(meta);
-            if (tagsLine.childElementCount > 0) {
-                article.appendChild(tagsLine);
-            }
-            article.appendChild(content);
-            article.appendChild(readMore);
-            article.appendChild(full);
-            container.appendChild(article);
-
-            // Load Markdown content for this post
-            let markdownText = '';
-            if (post.mdPath) {
-                try {
-                    const res = await fetch(post.mdPath);
-                    if (res.ok) {
-                        markdownText = await res.text();
-                    }
-                } catch (e) {
-                    console.warn('Failed to load markdown for post', post.id, e);
-                }
-            }
-
-            if (!markdownText && (post.content || post.excerpt)) {
-                markdownText = post.excerpt || post.content;
-            }
-
-            const html = renderMarkdown(markdownText);
-            full.innerHTML = html;
-
-            // Render math immediately after HTML is inserted
-            renderMathInArticle(full);
-
-            // Use first 200 chars of plain markdown as excerpt if not explicitly provided
-            const excerptSource = post.excerpt || markdownText;
-            if (excerptSource) {
-                const short = excerptSource.length > 220 ? excerptSource.substring(0, 220) + '…' : excerptSource;
-                content.textContent = short;
-            } else {
-                content.textContent = '';
-            }
-
-            // Toggle expanded content
-            readMore.addEventListener('click', () => {
-                if (full.style.display === 'none') {
-                    full.style.display = 'block';
-                    readMore.textContent = 'Show less';
-                } else {
-                    full.style.display = 'none';
-                    readMore.textContent = 'Read more';
-                }
-            });
-        }
+            container.appendChild(card);
+        });
     }
 
-    document.addEventListener('DOMContentLoaded', loadPosts);
+    async function getMarkdownForPost(post) {
+        if (blogState.markdownById.has(post.id)) {
+            return blogState.markdownById.get(post.id);
+        }
+
+        let markdownText = '';
+        if (post.mdPath) {
+            try {
+                const res = await fetch(post.mdPath);
+                if (res.ok) {
+                    markdownText = await res.text();
+                }
+            } catch (e) {
+                console.warn('Failed to load markdown for post', post.id, e);
+            }
+        }
+
+        if (!markdownText && (post.content || post.excerpt)) {
+            markdownText = post.content || post.excerpt;
+        }
+
+        blogState.markdownById.set(post.id, markdownText);
+        return markdownText;
+    }
+
+    async function showPostDetail(post) {
+        const listView = document.getElementById('post-list-view');
+        const detail = document.getElementById('post-detail');
+        const title = detail.querySelector('.post-detail-title');
+        const date = detail.querySelector('.post-detail-date');
+        const tags = detail.querySelector('.post-detail-tags');
+        const content = detail.querySelector('.post-detail-content');
+
+        title.textContent = post.title || 'Untitled post';
+        date.textContent = post.date || '';
+        tags.replaceChildren(...Array.from(createTags(post.tags, 'post-detail-tag').children));
+        content.innerHTML = '<p style="color: var(--ink-500); font-style: italic;">Loading post&hellip;</p>';
+
+        listView.hidden = true;
+        detail.hidden = false;
+
+        const markdownText = await getMarkdownForPost(post);
+        content.innerHTML = markdownText ? renderMarkdown(markdownText) : '<p style="color: var(--ink-500);">This post has no content yet.</p>';
+        renderMathInArticle(content);
+        detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function showPostList() {
+        document.getElementById('post-list-view').hidden = false;
+        document.getElementById('post-detail').hidden = true;
+    }
+
+    function openPostFromHash() {
+        const postId = getPostIdFromHash();
+        if (!postId) {
+            showPostList();
+            return;
+        }
+
+        const post = blogState.posts.find(item => item.id === postId);
+        if (!post) {
+            showPostList();
+            return;
+        }
+
+        showPostDetail(post);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelector('.back-to-posts').addEventListener('click', () => {
+            clearPostHash();
+            showPostList();
+            document.querySelector('.blog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        loadPosts();
+    });
+
+    window.addEventListener('hashchange', openPostFromHash);
     </script>
     <script>
     // Highlight active header nav link based on current filename

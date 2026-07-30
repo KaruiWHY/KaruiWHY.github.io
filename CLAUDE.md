@@ -22,7 +22,7 @@ git add -A && git commit -m "Your message" && git push
 ## Architecture
 
 **Pages:**
-- `index.html` - Homepage with About, Education, Research Interests, Contact sections
+- `index.html` - Homepage with About, Education, Research Interests, Awards, Contact sections
 - `blog.html` - Blog page that dynamically loads posts from `posts/posts.json`
 
 **Blog System:**
@@ -38,10 +38,14 @@ git add -A && git commit -m "Your message" && git push
 
 **Styling:**
 - Single stylesheet `styles.css` with warm orange/cream color scheme
-- Uses Inter font from Google Fonts
-- Responsive design with breakpoints at 768px and 480px
+- Typography: Playfair Display (display) + Crimson Pro (body) + JetBrains Mono (code)
+- Chinese font fallbacks: SimSun/宋体, KaiTi/楷体
+- Responsive breakpoints: 768px, 640px, 480px
+
+**Assets:**
+- `images/` - School logos (whu.png, thu.svg, logo.png), WeChat QR code (WeChat.jpg)
 
 **Dependencies (CDN):**
-- Google Fonts (Inter)
+- Google Fonts (Playfair Display, Crimson Pro, JetBrains Mono)
 - marked.js - Markdown parsing
-- KaTeX - LaTeX math rendering
+- KaTeX 0.16.9 - LaTeX math rendering with auto-render extension
