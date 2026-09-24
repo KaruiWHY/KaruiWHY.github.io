@@ -3,127 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="WU Haoyang - personal homepage and blog, including education, research interests and notes.">
-    <meta name="keywords" content="WU Haoyang, Wu Haoyang, Tsinghua University, Wuhan University, 吴昊阳">
-    <meta name="robots" content="index,follow">
+    <meta name="description" content="WU Haoyang — master's student at Tsinghua University.">
+    <meta name="keywords" content="WU Haoyang, Tsinghua University, Wuhan University, 吴昊阳">
     <link rel="canonical" href="https://karuiwhy.github.io/">
-    <title>WU Haoyang</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="theme-color" content="#f5f5f7">
+    <title>WU Haoyang · Personal Homepage</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="home.js" defer></script>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="header-inner">
-                <div>
-                    <h1><a href="index.html" class="header-link">WU Haoyang</a></h1>
-                </div>
-                <nav class="site-nav">
-                    <a href="index.html">About</a>
-                    <!-- <a href="blog.html">Blog</a> -->
-                    <!-- <a href="#projects">Archive</a> -->
-                </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="navigation wrap" aria-label="Main navigation">
+            <a class="wordmark" href="#about" aria-label="Haoyang Wu, home">Haoyang Wu<span>.</span></a>
+            <div class="nav-links"><a href="#about">About</a><a href="#education">Education</a><a href="blog.html">Blog</a><a href="#contact">Contact <span aria-hidden="true">↗</span></a></div>
+        </nav>
+    </header>
+    <main id="main">
+        <div class="hero-stage">
+            <div class="hero-sky" aria-hidden="true"><div class="star-field stars-distant"></div><div class="star-field stars-near"></div></div>
+        <section class="hero wrap" id="about" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <h1 class="hero-enter" id="hero-title">Haoyang Wu<span class="chinese-name" lang="zh">吴昊阳</span></h1>
+                <figure class="personal-motto hero-enter">
+                    <blockquote cite="https://en.wikisource.org/wiki/Chuang_Tz%C5%AD_(Giles)/Chapter_22">
+                        <p class="motto-chinese" lang="zh-CN"><span>天地有大美而不言，</span><span>四时有明法而不议，</span><span>万物有成理而不说。</span></p>
+                        <p class="motto-english" lang="en">The universe is very beautiful, yet it says nothing. The four seasons abide by a fixed law, yet they are not heard. All creation is based upon absolute principles, yet nothing speaks.</p>
+                    </blockquote>
+                    <figcaption><cite lang="zh-CN">《庄子·知北游》</cite><a href="https://en.wikisource.org/wiki/Chuang_Tz%C5%AD_(Giles)/Chapter_22" lang="en">Zhuangzi · Trans. Herbert A. Giles, 1889 <span aria-hidden="true">↗</span></a></figcaption>
+                </figure>
+                <div class="hero-actions hero-enter"><a class="text-link" href="#introduction">More about me <span aria-hidden="true">↓</span></a></div>
             </div>
-        </header>
-
-        <main>
-            <section class="about">
-                <h2>About Me</h2>
-                <p>
-                    My name is WU Haoyang(吴昊阳).
-                </p>
-                <p>
-                    I am a first-year master's student at <a href="https://www.tsinghua.edu.cn/">Tsinghua University</a>, majoring in Electronic and Communication Engineering (ECE). Before that, I received my B.S. degree in the Electronic Information School, <a href="https://www.whu.edu.cn/">Wuhan University</a> in 2025. 
-                </p>
-                <p>
-                    I am interested in Large Language Model and Deep Learning, looking forward to do research in these fields.
-                </p>
-            </section>
-            <section class="contact">
-                <h2>Contact</h2>
-                <p>Feel free to reach out for collaboration or discussion at <a href="mailto:hy-wu25@mails.tsinghua.edu.cn">hy-wu25@mails.tsinghua.edu.cn</a> or <span class="wechat-hover">WeChat<span class="wechat-qr"><img src="images/WeChat.jpg" alt="WeChat QR Code"></span></span>.</p>
-            </section>
-            <section class="education">
-                <h2>Education</h2>
-                <div class="education-item">
-                    <div class="edu-inner">
-                        <a href="https://www.tsinghua.edu.cn/" target="_blank" rel="noopener noreferrer" class="logo-link">
-                            <img src="images/logo.png" alt="Tsinghua University logo" class="school-logo" />
-                        </a>
-                        <div class="edu-text">
-                            <h3>Tsinghua University</h3>
-                            <p class="school">Shenzhen International Graduate School</p>
-                            <p class="degree">M.S degree in Electronic and Communication Engineering (ECE)</p>
-                            <p class="date">2025 &mdash; Present</p>
-                        </div>
-                    </div>
+            <div class="hero-art hero-enter" aria-hidden="true">
+                <svg class="quiet-landscape" viewBox="0 0 440 360" aria-hidden="true" focusable="false">
+                    <circle class="landscape-sun" cx="260" cy="100" r="38" />
+                    <path class="landscape-far" d="M0 254 C90 245 176 178 276 190 C345 198 396 223 440 218 L440 360 L0 360 Z" />
+                    <path class="landscape-near" d="M0 278 C102 228 182 245 261 274 C331 300 380 265 440 260 L440 360 L0 360 Z" />
+                </svg>
+            </div>
+        </section>
+        </div>
+        <section class="about-section section-space" id="introduction" aria-labelledby="about-title">
+            <div class="wrap about-grid reveal">
+                <div><h2 id="about-title">About me</h2></div>
+                <div class="about-copy">
+                    <p>I am a second-year master's student at <a href="https://www.tsinghua.edu.cn/">Tsinghua University</a>, majoring in Electronic and Communication Engineering (ECE). I expect to graduate in 2028. Before that, I received my B.S. degree in Electronic Information Engineering from <a href="https://www.whu.edu.cn/">Wuhan University</a> in 2025.</p>
+                    <p>I’m interested in how we build intelligent systems, with a focus on large language models and deep learning. I look forward to exploring these fields through research.</p>
+                    <div class="interest-tags" aria-label="Research interests"><span>Large Language Models</span><span>Deep Learning</span></div>
                 </div>
-                <div class="education-item">
-                    <div class="edu-inner">
-                        <a href="https://www.whu.edu.cn/" target="_blank" rel="noopener noreferrer" class="logo-link">
-                            <img src="images/whu.png" alt="Wuhan University logo" class="school-logo" />
-                        </a>
-                        <div class="edu-text">
-                            <h3>Wuhan University</h3>
-                            <p class="school">Electronic Information School</p>
-                            <p class="degree">B.S. degree in Electronic Information Engineering</p>
-                            <p class="date">2021 &mdash; 2025</p>
-                        </div>
-                    </div>
+            </div>
+        </section>
+        <section class="education-section section-space wrap" id="education" aria-labelledby="education-title">
+            <div class="section-heading reveal"><h2 id="education-title">Education</h2></div>
+            <div class="education-grid">
+                <article class="education-card reveal">
+                    <div class="card-top"><img src="images/logo.png" alt="Tsinghua University logo" width="64" height="64" loading="lazy"><span class="date-pill"><span class="status-dot" aria-hidden="true"></span>2025 — Present</span></div>
+                    <h3><a href="https://www.tsinghua.edu.cn/">Tsinghua University <span aria-hidden="true">↗</span></a></h3>
+                    <p class="school-name">Shenzhen International Graduate School</p>
+                    <div class="card-bottom"><span class="degree-abbr">M.S.</span><span>Electronic and Communication Engineering</span></div>
+                </article>
+                <article class="education-card reveal">
+                    <div class="card-top"><img src="images/whu.png" alt="Wuhan University logo" width="64" height="64" loading="lazy"><span class="date-pill">2021 — 2025</span></div>
+                    <h3><a href="https://www.whu.edu.cn/">Wuhan University <span aria-hidden="true">↗</span></a></h3>
+                    <p class="school-name">Electronic Information School</p>
+                    <div class="card-bottom"><span class="degree-abbr">B.S.</span><span>Electronic Information Engineering</span></div>
+                </article>
+            </div>
+        </section>
+        <section class="experience-section wrap" id="experience" aria-labelledby="experience-title">
+            <div class="section-heading reveal"><h2 id="experience-title">Internships</h2></div>
+            <article class="experience-entry reveal">
+                <div class="experience-info">
+                    <h3><a href="https://www.polyu.edu.hk/mtri/new-mainland-presence/ri/?sc_lang=en">The Hong Kong Polytechnic University <span aria-hidden="true">↗</span></a></h3>
+                    <p class="experience-institution">Shenzhen Research Institute</p>
+                    <div class="experience-period"><time datetime="2026-04">Apr 2026</time> — <time datetime="2026-07">Jul 2026</time></div>
+                    <p class="experience-role">Algorithm Engineer Intern</p>
+                    <p class="experience-description">Conducted research on multimodal agents for affective computing.</p>
                 </div>
-            </section>
-
-            <!-- <section class="research">
-                <h2>Research Interests</h2>
-                <ul class="research-list">
-                    <li>Large Language Model</li>
-                    <li>Deep Learning</li>
+            </article>
+        </section>
+        <section class="awards-section wrap" aria-labelledby="awards-title">
+            <div class="awards-layout reveal">
+                <div><h2 id="awards-title">Selected Awards</h2></div>
+                <ul class="awards-list">
+                    <li><span class="award-year">2024</span><div><h3>Meritorious Winner</h3><p>Mathematical Contest in Modeling (MCM/ICM)</p></div><span class="award-mark" aria-hidden="true">✳</span></li>
+                    <li><span class="award-year">2024</span><div><h3>Third-class Scholarship</h3><p>Wuhan University</p></div><span class="award-mark" aria-hidden="true">✳</span></li>
                 </ul>
-            </section> -->
-
-
-        
-            <section class="Award">
-                <h2>Awards</h2>
-                <ul class="Award-list">
-                    <li>
-                        <span class="award-year">2024</span>
-                        <div class="award-content">
-                            <span class="award-title">Meritorious Winner</span>
-                            <span class="award-meta">Mathematical Contest in Modeling (MCM/ICM)</span>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="award-year">2024</span>
-                        <div class="award-content">
-                            <span class="award-title">Third-class Scholarship</span>
-                            <span class="award-meta">Wuhan University</span>
-                        </div>
-                    </li>
-                </ul>
-            </section>
-        
-        </main>
-
-        <footer>
-            <p>&copy; 2025 WU Haoyang</p>
-            <p>Last updated: 2026-04-30</p>
-        </footer>
-    </div>
-    <script>
-    // Highlight active header nav link based on current filename
-    (function(){
-        try{
-            const links = document.querySelectorAll('.site-nav a');
-            const current = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-            links.forEach(a => {
-                const href = (a.getAttribute('href') || '').split('/').pop().toLowerCase();
-                if (!href) return;
-                if (href === current || (href === 'index.html' && (current === '' || current === 'index.html'))) {
-                    a.classList.add('active');
-                }
-            });
-        }catch(e){/* ignore */}
-    })();
-    </script>
+            </div>
+        </section>
+        <section class="contact-section section-space" id="contact" aria-labelledby="contact-title">
+            <div class="wrap contact-inner reveal">
+                <h2 id="contact-title">Contact</h2>
+                <p>For research, collaboration, or a conversation.</p>
+                <a class="button" href="mailto:hy-wu25@mails.tsinghua.edu.cn">Say hello <span aria-hidden="true">↗</span></a>
+                <a class="email-link" href="mailto:hy-wu25@mails.tsinghua.edu.cn">hy-wu25@mails.tsinghua.edu.cn</a>
+                <details class="wechat"><summary>Connect on WeChat <span aria-hidden="true">+</span></summary><div class="qr-panel"><img src="images/WeChat.jpg" alt="Scan this QR code to connect with WU Haoyang on WeChat" width="200" height="200" loading="lazy"><p>Scan to say hello.</p></div></details>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer wrap"><p>© 2026 WU Haoyang</p><a href="#about">Back to top <span aria-hidden="true">↑</span></a></footer>
 </body>
 </html>

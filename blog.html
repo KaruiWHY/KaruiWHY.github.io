@@ -8,44 +8,31 @@
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://karuiwhy.github.io/blog.html">
     <title>Blog &mdash; WU Haoyang</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="theme-color" content="#f5f5f7">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="blog.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="home.js" defer></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
-    <style>
-      .katex {
-        font-size: 1.1em;
-      }
-      .katex-display {
-        margin: var(--space-lg) 0;
-        overflow-x: auto;
-        overflow-y: hidden;
-      }
-      .katex-display > .katex {
-        white-space: normal;
-      }
-    </style>
 </head>
-<body>
-    <div class="container">
-        <header>
-            <div class="header-inner">
-                <div>
-                    <h1><a href="index.html" class="header-link">Blog</a></h1>
-                    <p class="header-subtitle">Notes & Observations</p>
-                </div>
-                <nav class="site-nav">
-                    <a href="index.html">About</a>
-                    <a href="blog.html">Blog</a>
-                </nav>
-            </div>
-        </header>
+<body class="blog-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="navigation wrap" aria-label="Main navigation">
+            <a class="wordmark" href="index.html" aria-label="Haoyang Wu, home">Haoyang Wu<span>.</span></a>
+            <div class="nav-links"><a href="index.html#about">About</a><a href="index.html#education">Education</a><a href="blog.html" aria-current="page">Blog</a><a href="index.html#contact">Contact <span aria-hidden="true">↗</span></a></div>
+        </nav>
+    </header>
+    <div class="wrap blog-shell">
 
-        <main>
+        <main id="main">
             <section class="blog">
                 <div id="post-list-view">
                     <div class="blog-hero">
-                        <p class="eyebrow">Research notebook</p>
-                        <h2>Notes that keep equations, experiments, and intuition in one place.</h2>
-                        <p class="blog-intro">Click a card to open a clean reading view. Markdown and LaTeX are rendered in-browser with shareable post URLs.</p>
+                        <p class="eyebrow">THE RESEARCH NOTEBOOK</p>
+                        <h1>Ideas in progress.<br><span>Notes worth keeping.</span></h1>
+                        <p class="blog-intro">Exploring machine learning, working through equations,<br class="desktop-break"> and making room for the next question.</p>
                     </div>
                     <div id="posts">
                         <p style="color: var(--text-muted); font-style: italic;">Loading posts&hellip;</p>
@@ -53,10 +40,10 @@
                 </div>
 
                 <article id="post-detail" class="post-detail" hidden>
-                    <button class="back-to-posts" type="button">&larr; Back to posts</button>
+                    <button class="back-to-posts" type="button">&larr; All notes</button>
                     <div class="post-detail-header">
                         <p class="post-detail-meta"></p>
-                        <h2 class="post-detail-title"></h2>
+                        <h1 class="post-detail-title" tabindex="-1"></h1>
                         <div class="post-detail-tags"></div>
                     </div>
                     <div class="post-detail-content"></div>
@@ -64,8 +51,10 @@
             </section>
         </main>
 
-        <footer>
-            <p>&copy; 2025 WU Haoyang</p>
+        <noscript><p class="blog-intro">Enable JavaScript to browse notes, or <a href="posts/posts.json">view the post index</a>.</p></noscript>
+        <footer class="site-footer">
+            <p>&copy; 2026 WU Haoyang</p>
+            <a href="index.html">Back to home <span aria-hidden="true">↗</span></a>
         </footer>
     </div>
 
@@ -290,9 +279,10 @@
 
         const markdownText = await getMarkdownForPost(post);
         const readingTime = estimateReadingTime(markdownText);
-        meta.textContent = [post.date, `${readingTime} min read`, 'Math-ready'].filter(Boolean).join(' · ');
+        meta.textContent = [post.date, `${readingTime} min read`].filter(Boolean).join(' · ');
         content.innerHTML = markdownText ? renderMarkdown(markdownText) : '<p style="color: var(--ink-500);">This post has no content yet.</p>';
-        detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        title.focus({ preventScroll: true });
+        detail.scrollIntoView({ behavior: 'auto', block: 'start' });
     }
 
     function showPostList() {
@@ -320,28 +310,13 @@
         document.querySelector('.back-to-posts').addEventListener('click', () => {
             clearPostHash();
             showPostList();
-            document.querySelector('.blog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.querySelector('.post-card')?.focus({ preventScroll: true });
+            document.querySelector('.blog').scrollIntoView({ behavior: 'auto', block: 'start' });
         });
         loadPosts();
     });
 
     window.addEventListener('hashchange', openPostFromHash);
-    </script>
-    <script>
-    // Highlight active header nav link based on current filename
-    (function(){
-        try{
-            const links = document.querySelectorAll('.site-nav a');
-            const current = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-            links.forEach(a => {
-                const href = (a.getAttribute('href') || '').split('/').pop().toLowerCase();
-                if (!href) return;
-                if (href === current || (href === 'index.html' && (current === '' || current === 'index.html'))) {
-                    a.classList.add('active');
-                }
-            });
-        }catch(e){/* ignore */}
-    })();
     </script>
 </body>
 </html>

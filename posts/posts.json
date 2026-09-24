@@ -2,6 +2,14 @@
   "posts": [
     {
       "id": "math-rendering-lab",
+      "title": "基于图的记忆与检索增强生成：文献综述",
+      "date": "2026-04-13",
+      "excerpt": "A placeholder note for testing inline math, block equations, aligned derivations, and code rendering in the new blog detail view.",
+      "mdPath": "posts/literature-review.zh-CN.md",
+      "tags": ["latex", "markdown", "notes"]
+    },
+    {
+      "id": "math-rendering-lab",
       "title": "LaTeX Rendering Lab",
       "date": "2026-07-30",
       "excerpt": "A placeholder note for testing inline math, block equations, aligned derivations, and code rendering in the new blog detail view.",

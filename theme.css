@@ -1,0 +1,87 @@
+/* Shared light/dark palette and navigation control. */
+:root {
+  --header-surface: rgb(245 245 247 / 85%);
+  --card-line: #ededf0;
+  --button-ink: #fff;
+  --selection: #cde5ff;
+  --soft-hover: #e8eff8;
+}
+:root[data-theme="dark"] {
+  --ink: #f1f1f3;
+  --muted: #a6a6af;
+  --blue: #75b7ff;
+  --blue-hover: #9acbff;
+  --paper: #1c1d21;
+  --canvas: #111214;
+  --line: #36383f;
+  --card-line: #303239;
+  --header-surface: rgb(17 18 20 / 88%);
+  --button-ink: #102138;
+  --selection: #244c74;
+  --soft-hover: #27384c;
+}
+::selection { background: var(--selection); color: var(--ink); }
+.site-header { background: var(--header-surface); border-bottom-color: var(--line); }
+.button { color: var(--button-ink); }
+.education-card, .post-card, .post-detail, .post-detail-content pre { border-color: var(--card-line); }
+.about-copy a { text-decoration-color: var(--line); }
+.degree-abbr, .education-card h3 a span, .award-mark { color: var(--muted); }
+.back-to-posts:hover { background: var(--soft-hover); }
+.nav-links { align-items: center; }
+.theme-toggle { position: relative; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; transition: background-color .3s, transform .3s var(--ease), border-color .3s; }
+.theme-toggle:hover { background: var(--soft-hover); }
+.theme-toggle:active { transform: scale(.92); }
+.theme-toggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.theme-toggle svg { position: absolute; inset: 11px; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: opacity .35s, transform .45s var(--ease); }
+.theme-sun { opacity: 0; transform: rotate(-90deg) scale(.5); }
+.theme-moon { opacity: 1; transform: rotate(0) scale(1); }
+[data-theme="dark"] .theme-sun { opacity: 1; transform: rotate(0) scale(1); }
+[data-theme="dark"] .theme-moon { opacity: 0; transform: rotate(90deg) scale(.5); }
+/* Keep logos and QR codes true to their source, on a readable white backing. */
+[data-theme="dark"] .card-top img { background: #fff; border-radius: 50%; }
+.qr-panel img { background: #fff; }
+.theme-ready :is(body, .site-header, .about-section, .contact-section, .education-card, .post-card, .post-detail, pre, code, .katex-display, .date-pill, .post-tag, .post-detail-tag, .interest-tags span, .qr-panel, .theme-toggle, h1, h2, h3, p, a, figcaption, cite, summary, .experience-entry, .awards-list li, .card-bottom, .site-footer) {
+  transition: background-color 1.2s ease, border-color 1.2s ease, box-shadow .3s ease, transform .3s var(--ease), translate .4s var(--ease);
+}
+/* Transition inherited text once, at its color owner, to avoid cascading lag. */
+.theme-ready :is(body, .eyebrow, .chinese-name, .motto-english, .personal-motto figcaption, .about-copy, .school-name, .degree-label, .experience-period, .experience-institution, .award-year, .awards-list p, .contact-inner > p, .email-link, .site-footer, .post-date, .post-detail-meta, .post-content, .blog-intro, .date-pill, .post-tag, .post-detail-tag, .theme-toggle) {
+  transition: background-color 1.2s ease, color 1.2s ease, border-color 1.2s ease, box-shadow .3s ease, transform .3s var(--ease);
+}
+/* The sky spans the full hero, independent of the narrow landscape illustration. */
+.hero-stage { position: relative; isolation: isolate; overflow: clip; }
+.hero-stage .hero { z-index: 1; }
+.hero-sky { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.hero-sky::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#162435, transparent 90%); opacity: 0; }
+.theme-ready .hero-sky::before { transition: opacity 1.2s ease; }
+.star-field { position: absolute; inset: 0 0 12%; opacity: 0; transform: translateY(28px); -webkit-mask-image: linear-gradient(#000 0%, #000 28%, transparent 90%); mask-image: linear-gradient(#000 0%, #000 28%, transparent 90%); }
+.theme-ready .star-field { transition: opacity 1.2s ease, transform 1.4s cubic-bezier(.2,.65,.3,1); }
+.star-field i { position: absolute; width: var(--star-size); height: var(--star-size); border-radius: 50%; background: #d8e5f5; }
+.stars-near i { background: #f1f4ff; box-shadow: 0 0 5px #c5dfff55; }
+[data-theme="dark"] .hero-sky::before { opacity: 1; }
+[data-theme="dark"] .star-field { opacity: .8; transform: translateY(0); }
+[data-theme="dark"] .stars-near { opacity: .65; }
+/* Opaque SVG mountains paint AFTER the sun: the horizon actually occludes it.
+   Only the outer landscape edges fade; no translucent mountain or light halo. */
+.quiet-landscape { -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(#000 75%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(#000 75%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.landscape-sun { fill: #e1d7bb; transform: translateY(0); }
+.landscape-far { fill: #dce1e5; }
+.landscape-near { fill: #c9d2d9; }
+.theme-ready .landscape-sun { transition: transform 1.4s cubic-bezier(.4,0,.2,1); }
+.theme-ready .landscape-far, .theme-ready .landscape-near { transition: fill 1.2s ease; }
+[data-theme="dark"] .landscape-sun { transform: translateY(205px); }
+[data-theme="dark"] .landscape-far { fill: #202c3a; }
+[data-theme="dark"] .landscape-near { fill: #293848; }
+@media (max-width: 640px) {
+  .nav-links { gap: 14px; }
+  .hero-stage .hero-art { display: none; }
+  .hero-stage .quiet-landscape { height: auto; }
+  .star-field { bottom: 0; }
+}
+@media (max-width: 360px) {
+  .nav-links { gap: 9px; }
+  .nav-links a { font-size: 10px; }
+  .nav-links a:last-of-type span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-ready, .theme-ready *, .theme-ready *::before, .theme-ready *::after { transition: none !important; }
+}
