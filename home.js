@@ -1,6 +1,50 @@
 /* Progressive enhancement: content stays visible without JavaScript. */
 (() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Retain the displayed photograph until the requested image has decoded.
+    const photo = document.querySelector('.about-photo');
+    if (photo) {
+        const root = document.documentElement;
+        const images = {
+            light: photo.querySelector('.about-photo-day'),
+            dark: photo.querySelector('.about-photo-night')
+        };
+        const captions = {
+            light: photo.querySelector('.about-caption-day'),
+            dark: photo.querySelector('.about-caption-night')
+        };
+        let request = 0;
+        let displayed = null;
+        function expose(theme) {
+            Object.keys(images).forEach(key => {
+                images[key].setAttribute('aria-hidden', String(key !== theme));
+                captions[key].setAttribute('aria-hidden', String(key !== theme));
+            });
+        }
+        expose(root.dataset.theme);
+        async function updatePhoto() {
+            const token = ++request;
+            let theme = root.dataset.theme === 'dark' ? 'dark' : 'light';
+            try {
+                await images[theme].decode();
+            } catch (_) {
+                if (token !== request || displayed) return;
+                theme = theme === 'dark' ? 'light' : 'dark';
+                try { await images[theme].decode(); } catch (_) { return; }
+            }
+            if (token !== request) return;
+            photo.dataset.photoTheme = theme;
+            expose(theme);
+            if (!displayed) {
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    photo.dataset.photoReady = '';
+                }));
+            }
+            displayed = theme;
+        }
+        new MutationObserver(updatePhoto).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+        updatePhoto();
+    }
     const navigation = document.querySelector('.navigation');
     const links = navigation.querySelector('.nav-links');
     const menu = document.createElement('div');

@@ -13,12 +13,12 @@
     <link rel="stylesheet" href="theme.css">
     <script src="home.js" defer></script>
 </head>
-<body>
+<body class="home-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
         <nav class="navigation wrap" aria-label="Main navigation">
             <a class="wordmark" href="#about" aria-label="Haoyang Wu, home">Haoyang Wu<span>.</span></a>
-            <div class="nav-links"><a href="#about">About</a><a href="#education">Education</a><a href="blog.html">Blog</a><a href="#contact">Contact <span aria-hidden="true">↗</span></a></div>
+            <div class="nav-links"><a href="#about">About</a><a href="#education">Education</a><a href="#contact">Contact <span aria-hidden="true">↗</span></a></div>
         </nav>
     </header>
     <main id="main">
@@ -46,14 +46,43 @@
         </section>
         </div>
         <section class="about-section section-space" id="introduction" aria-labelledby="about-title">
-            <div class="wrap about-grid reveal">
-                <div><h2 id="about-title">About me</h2></div>
+            <div class="wrap reveal">
+                <div class="section-heading"><h2 id="about-title">About me</h2></div>
+                <div class="about-grid">
+                <figure class="about-photo">
+                    <div class="about-photo-frame">
+                        <img class="about-photo-day" src="images/head-640.webp" srcset="images/head-640.webp 640w, images/head-1280.webp 1280w" sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1176px) calc((100vw - 144px) * .42), 434px" width="640" height="427" alt="Haoyang Wu outdoors in Zhuhai, China" decoding="async">
+                        <img class="about-photo-night" src="images/night-640.webp" srcset="images/night-640.webp 640w, images/night-1280.webp 1280w" sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1176px) calc((100vw - 144px) * .42), 434px" width="640" height="427" alt="Stars above mountain silhouettes and a glowing tent in Zhagana, photographed by Haoyang Wu" decoding="async">
+                    </div>
+                    <figcaption>
+                        <span class="about-caption-day"><span class="about-caption-title">In the frame.</span><span>Zhuhai, China · <time datetime="2026-01">Jan 2026</time></span></span>
+                        <span class="about-caption-night"><span class="about-caption-title">Behind the lens.</span><span>Zhagana, Gansu, China · <time datetime="2025-05">May 2025</time></span><span>Photographed by me · Canon EOS R8</span><span>24mm · f/4 · 8s · ISO 8000</span></span>
+                    </figcaption>
+                </figure>
                 <div class="about-copy">
                     <p>I am a second-year master's student at <a href="https://www.tsinghua.edu.cn/">Tsinghua University</a>, majoring in Electronic and Communication Engineering (ECE). I expect to graduate in 2028. Before that, I received my B.S. degree in Electronic Information Engineering from <a href="https://www.whu.edu.cn/">Wuhan University</a> in 2025.</p>
-                    <p>I’m interested in how we build intelligent systems, with a focus on large language models and deep learning. I look forward to exploring these fields through research.</p>
-                    <div class="interest-tags" aria-label="Research interests"><span>Large Language Models</span><span>Deep Learning</span></div>
+                    <p>I am interested in how we build intelligent systems efficiently, with a focus on large language models and resource-limited environments.</p>
+                    <p>I am currently actively seeking research and internship opportunities. Please <a href="#contact">Contact me!</a></p>
+                    <div class="interest-tags" aria-label="Research interests"><span>Large Language Models</span><span>AI Infrastructure</span></div>
+                </div>
                 </div>
             </div>
+        </section>
+        <section class="publications-section wrap reveal" id="publications" aria-labelledby="publications-title">
+            <div class="section-heading"><h2 id="publications-title">Publications</h2></div>
+            <ul class="publication-list">
+                <li>
+                    <h3>PEAK-MoE: Physically Elastic Expert–KV Arena for Hybrid MoE Serving</h3>
+                    <p class="publication-venue">AAAI · <time datetime="2027">2027</time></p>
+                    <p class="publication-authors"><strong>Haoyang Wu</strong><sup>*</sup>, Yue MA<sup>*</sup>, yusong yan, Bowen Wang, Chongyu Fan, Liwen Shi, Zijie Zeng, Sheng Zhang</p>
+                </li>
+                <li>
+                    <h3>MoE-RadixCache: Execution-Aware Prefix Caching for Expert Residency in Heterogeneous MoE Inference</h3>
+                    <p class="publication-venue">AAAI · <time datetime="2027">2027</time></p>
+                    <p class="publication-authors">Chongyu Fan<sup>*</sup>, Yue MA<sup>*</sup>, <strong>Haoyang Wu</strong>, Sheng Zhang</p>
+                </li>
+            </ul>
+            <p class="publication-note">* Equal contribution</p>
         </section>
         <section class="education-section section-space wrap" id="education" aria-labelledby="education-title">
             <div class="section-heading reveal"><h2 id="education-title">Education</h2></div>
@@ -74,22 +103,25 @@
         </section>
         <section class="experience-section wrap" id="experience" aria-labelledby="experience-title">
             <div class="section-heading reveal"><h2 id="experience-title">Internships</h2></div>
-            <article class="experience-entry reveal">
-                <div class="experience-info">
-                    <h3><a href="https://www.polyu.edu.hk/mtri/new-mainland-presence/ri/?sc_lang=en">The Hong Kong Polytechnic University <span aria-hidden="true">↗</span></a></h3>
-                    <p class="experience-institution">Shenzhen Research Institute</p>
-                    <div class="experience-period"><time datetime="2026-04">Apr 2026</time> — <time datetime="2026-07">Jul 2026</time></div>
+            <article class="education-card experience-entry reveal">
+                <div class="card-top">
+                    <img src="images/PolyU.jpg" alt="" width="52" height="52" loading="lazy">
+                    <span class="date-pill"><time datetime="2026-04">Apr 2026</time> — <time datetime="2026-07">Jul 2026</time></span>
+                </div>
+                <h3><a href="https://www.polyu.edu.hk/mtri/new-mainland-presence/ri/?sc_lang=en">The Hong Kong Polytechnic University <span aria-hidden="true">↗</span></a></h3>
+                <p class="school-name">PolyU Shenzhen Research Institute</p>
+                <div class="card-bottom">
                     <p class="experience-role">Algorithm Engineer Intern</p>
-                    <p class="experience-description">Conducted research on multimodal agents for affective computing.</p>
+                    <p>Conducted research on multimodal agents for affective computing.</p>
                 </div>
             </article>
         </section>
         <section class="awards-section wrap" aria-labelledby="awards-title">
             <div class="awards-layout reveal">
-                <div><h2 id="awards-title">Selected Awards</h2></div>
+                <div class="section-heading"><h2 id="awards-title">Selected Awards</h2></div>
                 <ul class="awards-list">
-                    <li><span class="award-year">2024</span><div><h3>Meritorious Winner</h3><p>Mathematical Contest in Modeling (MCM/ICM)</p></div><span class="award-mark" aria-hidden="true">✳</span></li>
-                    <li><span class="award-year">2024</span><div><h3>Third-class Scholarship</h3><p>Wuhan University</p></div><span class="award-mark" aria-hidden="true">✳</span></li>
+                    <li><span class="award-year">2024</span><div><h3>Meritorious Winner</h3><p>Mathematical Contest in Modeling (MCM/ICM)</p></div></li>
+                    <li><span class="award-year">2024</span><div><h3>Outstanding Student Scholarship(Grade 3)</h3><p>Wuhan University</p></div></li>
                 </ul>
             </div>
         </section>

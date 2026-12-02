@@ -39,6 +39,7 @@
 [data-theme="dark"] .theme-moon { opacity: 0; transform: rotate(90deg) scale(.5); }
 /* Keep logos and QR codes true to their source, on a readable white backing. */
 [data-theme="dark"] .card-top img { background: #fff; border-radius: 50%; }
+[data-theme="dark"] .experience-entry .card-top img { border-radius: 10px; }
 .qr-panel img { background: #fff; }
 .theme-ready :is(body, .site-header, .about-section, .contact-section, .education-card, .post-card, .post-detail, pre, code, .katex-display, .date-pill, .post-tag, .post-detail-tag, .interest-tags span, .qr-panel, .theme-toggle, h1, h2, h3, p, a, figcaption, cite, summary, .experience-entry, .awards-list li, .card-bottom, .site-footer) {
   transition: background-color 1.2s ease, border-color 1.2s ease, box-shadow .3s ease, transform .3s var(--ease), translate .4s var(--ease);
